@@ -6,7 +6,7 @@ namespace Code.Gameplay.Features.Lifetime.Systems
     {
         public DeathFeature(ISystemFactory systemFactory)
         {
-            systemFactory.Create<MarkDeadSystem>();
+            Add(systemFactory.Create<MarkDeadSystem>());
         }
     }
 }

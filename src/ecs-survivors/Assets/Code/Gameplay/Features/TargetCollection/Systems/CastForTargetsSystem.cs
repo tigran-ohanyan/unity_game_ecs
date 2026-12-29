@@ -20,7 +20,8 @@ namespace Code.Gameplay.Features.TargetCollection.Systems
           GameMatcher.TargetsBuffer,
           GameMatcher.WorldPosition,
           GameMatcher.Radius,
-          GameMatcher.LayerMask));
+          GameMatcher.LayerMask)
+        .NoneOf(GameMatcher.TargetLimit));
     }
 
     public void Execute()
@@ -28,7 +29,9 @@ namespace Code.Gameplay.Features.TargetCollection.Systems
       foreach (GameEntity entity in _ready.GetEntities(_buffer))
       {
         entity.TargetsBuffer.AddRange(TargetsInRadius(entity));
-        entity.isReadyToCollectTargets = false;
+        
+        if(entity.isCollectionTargetContinuously == false)
+          entity.isReadyToCollectTargets = false;
       }
     }
 

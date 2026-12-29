@@ -1,4 +1,6 @@
 ﻿using Code.Common.Destruct;
+using Code.Gameplay.Features.Abilities;
+using Code.Gameplay.Features.Armaments;
 using Code.Gameplay.Features.DamageApplication;
 using Code.Gameplay.Features.Enemies;
 using Code.Gameplay.Features.Hero;
@@ -17,9 +19,13 @@ namespace Code.Gameplay
     {
       Add(systems.Create<InputFeature>());
       Add(systems.Create<BindViewFeature>());
+      
       Add(systems.Create<HeroFeature>());
       Add(systems.Create<EnemyFeature>());
       Add(systems.Create<MovementFeature>());
+      Add(systems.Create<AbilityFeature>());
+      Add(systems.Create<ArmamentsFeature>());
+      
       Add(systems.Create<CollectTargetsFeature>());
       Add(systems.Create<DamageApplicationFeature>());
       Add(systems.Create<ProcessDestructedFeature>());

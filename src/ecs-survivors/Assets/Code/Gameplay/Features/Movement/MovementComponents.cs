@@ -10,5 +10,6 @@ namespace Code.Gameplay.Features.Movement
   [Game] public class Destination : IComponent { public Vector3 Value; }
   [Game] public class RotationAlignmentByDirection : IComponent { }
   [Game] public class TurnAlongDirection : IComponent { }
+  [Game] public class RotationAlignedAlongDirection : IComponent { }
   [Game] public class MovementAvialable : IComponent { }
 }

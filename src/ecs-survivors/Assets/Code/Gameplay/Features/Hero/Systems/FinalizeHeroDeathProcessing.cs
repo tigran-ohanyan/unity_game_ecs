@@ -12,7 +12,7 @@ namespace Code.Gameplay.Features.Hero.Systems
         {
             _hero = gameContext.GetGroup(
                 GameMatcher.AllOf(
-                    GameMatcher.Enemy,
+                    GameMatcher.Hero,
                     GameMatcher.Dead,
                     GameMatcher.ProcessingDeath
                 )

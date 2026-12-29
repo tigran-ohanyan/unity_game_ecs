@@ -9,6 +9,7 @@ namespace Code.Gameplay.Features.TargetCollection
     {
       Add(systems.Create<CollectTargetsIntervalSystem>());
       Add(systems.Create<CastForTargetsSystem>());
+      Add(systems.Create<CastForTargetsWithLimitSystem>());
       Add(systems.Create<CleanupTargetBuffersSystem>());
     }
   }

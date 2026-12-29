@@ -25,7 +25,7 @@ namespace Code.Gameplay.Features.Enemies.Systems
             foreach (GameEntity enemy in _enemies.GetEntities(_buffer))
             {
                 enemy.isMovementAvialable = false;
-                enemy.isTurnAlongDirection = false;
+                enemy.isTurnedAlongDirection = false;
                 enemy.RemoveTargetCollectionComponents();
 
                 if (enemy.hasEnemyAnimator)
