@@ -79,3 +79,6 @@ src/CustomGenerators/CustomGenerators/KSyndicate.CustomGenerators.Plugins/bin
 # Temporary auto-generated Android Assets
 /src/ecs-survivors/[Aa]ssets/[Ss]treamingAssets/aa.meta
 /src/ecs-survivors/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# macOS
+.DS_Store
