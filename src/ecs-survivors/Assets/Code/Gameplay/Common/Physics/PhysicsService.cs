@@ -96,17 +96,17 @@ namespace Code.Gameplay.Common.Physics
 
       DrawDebug(position, radius, 1f, Color.green);
       
-      for (int i = 0; i < hitCount; i++)
+      int entityCount = 0;
+      for (int i = 0; i < hitCount && entityCount < hitBuffer.Length; i++)
       {
         GameEntity entity = _collisionRegistry.Get<GameEntity>(OverlapHits[i].GetInstanceID());
         if (entity == null)
           continue;
 
-        if (i < hitBuffer.Length)
-          hitBuffer[i] = entity;
+        hitBuffer[entityCount++] = entity;
       }
 
-      return hitCount;
+      return entityCount;
     }
 
     public TEntity OverlapPoint<TEntity>(Vector2 worldPosition, int layerMask) where TEntity : class

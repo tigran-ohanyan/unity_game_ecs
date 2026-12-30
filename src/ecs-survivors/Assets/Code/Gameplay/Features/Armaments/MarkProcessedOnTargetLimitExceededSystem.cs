@@ -22,7 +22,7 @@ namespace Code.Gameplay.Features.Armaments
             {
                 if (armament.ProcessedTargets.Count >= armament.TargetLimit)
                 {
-                    armament.isProcessed = false;
+                    armament.isProcessed = true;
                 }
             }
         }

@@ -36,14 +36,18 @@ namespace Code.Gameplay.Features.TargetCollection.Systems
         {
             foreach (GameEntity entity in _ready.GetEntities(_buffer))
             {
-                for (int i = 0; i < Math.Min(TargetCountInRadius(entity), entity.TargetLimit); i++)
+                int targetCount = TargetCountInRadius(entity);
+                for (int i = 0; i < targetCount; i++)
                 {
-                    int targetId = _targetCastBuffer[i].Id;
-                    if (IsAlredyProecessed(entity, targetId))
-                    {
-                        entity.TargetsBuffer.Add(targetId);
-                        entity.ProcessedTargets.Add(targetId);
-                    }
+                    if (entity.ProcessedTargets.Count >= entity.TargetLimit)
+                        break;
+
+                    GameEntity target = _targetCastBuffer[i];
+                    if (target.isDead || IsAlreadyProcessed(entity, target.Id))
+                        continue;
+
+                    entity.TargetsBuffer.Add(target.Id);
+                    entity.ProcessedTargets.Add(target.Id);
                 }
         
                 if(entity.isCollectionTargetContinuously == false)
@@ -51,7 +55,7 @@ namespace Code.Gameplay.Features.TargetCollection.Systems
             }
         }
 
-        private bool IsAlredyProecessed(GameEntity entity, int targetId)
+        private bool IsAlreadyProcessed(GameEntity entity, int targetId)
         {
             return entity.ProcessedTargets.Contains(targetId);
         }

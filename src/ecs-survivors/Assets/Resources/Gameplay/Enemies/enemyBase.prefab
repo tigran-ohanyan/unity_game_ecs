@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8844608326566308033}
   - component: {fileID: 1643205620832147655}
   - component: {fileID: 2529429512912019689}
+  - component: {fileID: 7557783103237098368}
   m_Layer: 0
   m_Name: enemyBase
   m_TagString: Untagged
@@ -90,6 +91,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EntityView: {fileID: 848373032483130563}
   _enemyAnimator: {fileID: 3082643152100645119}
+--- !u!114 &7557783103237098368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1439855031686531578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4c6ef53f49845e6b657671fc9551c7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Gameplay.Common.Visuals.StatusVisuals.StatusVisualsRegistrar
+  EntityView: {fileID: 848373032483130563}
+  StatusVisuals: {fileID: 0}
 --- !u!1 &3126144766799759099
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,11 +1,14 @@
 ﻿using Code.Common.Destruct;
 using Code.Gameplay.Features.Abilities;
 using Code.Gameplay.Features.Armaments;
-using Code.Gameplay.Features.DamageApplication;
+using Code.Gameplay.Features.CharecterStats;
+using Code.Gameplay.Features.EffectApplication;
+using Code.Gameplay.Features.Effects;
 using Code.Gameplay.Features.Enemies;
 using Code.Gameplay.Features.Hero;
 using Code.Gameplay.Features.Lifetime.Systems;
 using Code.Gameplay.Features.Movement;
+using Code.Gameplay.Features.Statuses;
 using Code.Gameplay.Features.TargetCollection;
 using Code.Gameplay.Input;
 using Code.Infrastructure.Systems;
@@ -27,7 +30,11 @@ namespace Code.Gameplay
       Add(systems.Create<ArmamentsFeature>());
       
       Add(systems.Create<CollectTargetsFeature>());
-      Add(systems.Create<DamageApplicationFeature>());
+      Add(systems.Create<EffectApplicationFeature>());
+      Add(systems.Create<EffectFeature>());
+      Add(systems.Create<StatusFeature>());
+      Add(systems.Create<StatsFeature>());
+      
       Add(systems.Create<ProcessDestructedFeature>());
       Add(systems.Create<DeathFeature>());
     }

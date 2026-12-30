@@ -20,7 +20,7 @@ namespace Code.Gameplay.Features.Movement.Systems
         {
             foreach (GameEntity entity in _entitys)
             {
-                if(entity.Direction.sqrMagnitude >= 0.01f)
+                if (entity.Direction.sqrMagnitude < 0.01f)
                     continue;
                 
                 float angle = Mathf.Atan2(entity.Direction.x, entity.Direction.y) * Mathf.Rad2Deg;

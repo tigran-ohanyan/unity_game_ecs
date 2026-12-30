@@ -21,7 +21,8 @@ namespace Code.Gameplay.Features.Hero.Systems
             foreach (var hero in _entity)
             {
                 hero.isMovementAvialable = false;
-                hero.HeroAnimator.PlayDied();
+                if (hero.hasHeroAnimator)
+                    hero.HeroAnimator.PlayDied();
             }
         }
     }

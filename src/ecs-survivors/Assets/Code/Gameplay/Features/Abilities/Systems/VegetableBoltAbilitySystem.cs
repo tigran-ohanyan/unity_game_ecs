@@ -34,13 +34,15 @@ namespace Code.Gameplay.Features.Abilities.Systems
             {
                 foreach (var hero in _hero)
                 {
-                    if(_enemies.count <= 0)
+                    GameEntity target = FirstAvailableTarget();
+                    if (target == null)
                         continue;
 
-                    _armamentsFactory.CreateVegetableBolt
-                        (1, hero.WorldPosition).
-                        With(x=>x.isMoving = true)
-                        .ReplaceDirection((FirstAvailableTarget().WorldPosition - hero.WorldPosition).normalized);
+                    _armamentsFactory
+                        .CreateVegetableBolt(1, hero.WorldPosition)
+                        .AddProducerId(hero.Id)
+                        .With(x=>x.isMoving = true)
+                        .ReplaceDirection((target.WorldPosition - hero.WorldPosition).normalized);
                     
                     ability.PutOnCooldown(_staticDataService.GetAbilityLevel(AbilityId.VegetableBolt, 1).Cooldown);
                 }
@@ -49,7 +51,7 @@ namespace Code.Gameplay.Features.Abilities.Systems
 
         private GameEntity FirstAvailableTarget()
         {
-            return _enemies.AsEnumerable().First();
+            return _enemies.AsEnumerable().FirstOrDefault(x => !x.isDead);
         }
     }
 }

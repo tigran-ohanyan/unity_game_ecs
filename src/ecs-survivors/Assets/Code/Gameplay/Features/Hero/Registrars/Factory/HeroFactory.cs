@@ -1,5 +1,6 @@
 using Code.Common.Entity;
 using Code.Common.Extensions;
+using Code.Gameplay.Features.CharecterStats;
 using Code.Infrastructure.Identifiers;
 using UnityEngine;
 
@@ -18,13 +19,20 @@ namespace Code.Gameplay.Features.Hero.Registrars.Factory
         
         public GameEntity CreateHero(Vector3 startPosition)
         {
+            var baseStats = InitStats.EmptyStatsDictionary()
+                    .With(x=>x[Stats.Speed] = 2)
+                    .With(x=>x[Stats.MaxHp] = 100)
+                ;
+            
             return CreateEntity.Empty()
                 .AddId(_identifierService.Next())
                 .AddWorldPosition(startPosition)
                 .AddDirection(Vector2.zero)
-                .AddSpeed(Speed)
-                .AddCurrentHP(MaxHP)
-                .AddMaxHP(MaxHP)
+                .AddBaseStats(baseStats)
+                .AddStatsModifiers(InitStats.EmptyStatsDictionary())
+                .AddSpeed(baseStats[Stats.Speed])
+                .AddCurrentHP(baseStats[Stats.MaxHp])
+                .AddMaxHP(baseStats[Stats.MaxHp])
                 .AddViewPath("Gameplay/Hero/hero")
                 .With(x => x.isHero = true)
                 .With(x => x.isTurnedAlongDirection = true)
