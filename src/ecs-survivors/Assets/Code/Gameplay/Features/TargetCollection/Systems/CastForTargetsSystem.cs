@@ -37,7 +37,9 @@ namespace Code.Gameplay.Features.TargetCollection.Systems
 
     private IEnumerable<int> TargetsInRadius(GameEntity entity)
     {
-      return _physicsService.CircleCast(entity.WorldPosition, entity.Radius, entity.LayerMask).Select(x => x.Id);
+      return _physicsService.CircleCast(entity.WorldPosition, entity.Radius, entity.LayerMask)
+        .Where(x => !x.isDead)
+        .Select(x => x.Id);
     }
   }
 }

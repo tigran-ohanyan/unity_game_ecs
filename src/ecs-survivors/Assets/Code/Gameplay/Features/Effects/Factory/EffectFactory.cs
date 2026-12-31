@@ -22,8 +22,22 @@ namespace Code.Gameplay.Features.Effects.Factory
                     break;
                 case EffectTypeId.Damage:
                     return CreateDamage(producerId, targetId, effectSetup.Value);
+                case EffectTypeId.Heal:
+                    return CreateHeal(producerId, targetId, effectSetup.Value);
             }
             throw new Exception("Unknown effect type");
+        }
+
+        private GameEntity CreateHeal(int producerId, int targetId, float effectSetupValue)
+        {
+            return CreateEntity.Empty()
+                    .AddId(_identifierService.Next())
+                    .With(x => x.isEffect = true)
+                    .With(x=> x.isHealEffect = true)
+                    .AddEffectValue(effectSetupValue)
+                    .AddProducerId(producerId)
+                    .AddTargetId(targetId)
+                ;
         }
 
         private GameEntity CreateDamage(int producerId, int targetId, float value)

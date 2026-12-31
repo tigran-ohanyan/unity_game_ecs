@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using Code.Common.Entity;
 using Code.Common.Extensions;
 using Code.Gameplay.Features.Abilities;
+using Code.Gameplay.Features.Abilities.Configs;
+using Code.Gameplay.Features.Enchants;
 using Code.Gameplay.StaticData;
 using Code.Infrastructure.Identifiers;
 using UnityEngine;
@@ -24,24 +26,86 @@ namespace Code.Gameplay.Features.Armaments.Factory
             var abilityLevel = _staticDataService.GetAbilityLevel(AbilityId.VegetableBolt, level);
             var setup = abilityLevel.ProjectileSetup;
 
+            return CreateProjectileEntity(position, abilityLevel, setup)
+                    .AddParentAbility(AbilityId.VegetableBolt)
+                    .With(x=> x.isRotationAlignedAlongDirection = true)
+                ;
+        }
+        
+        public GameEntity CreateMushroom(int level, Vector3 position, float phase)
+        {
+            var abilityLevel = _staticDataService.GetAbilityLevel(AbilityId.OrbitingMushroom, level);
+            var setup = abilityLevel.ProjectileSetup;
+
+            return CreateProjectileEntity(position, abilityLevel, setup)
+                    .AddParentAbility(AbilityId.OrbitingMushroom)
+                    .AddOrbitPhase(phase)
+                    .AddOrbitRadius(setup.OrbitRadius)
+                    ;
+        }
+
+        public GameEntity CreateEffectAura(AbilityId parentAbilityId, int producerId, int level)
+        {
+            var abilityLevel = _staticDataService.GetAbilityLevel(AbilityId.GarlicAura, level);
+            var setup = abilityLevel.AuraSetup;
+
             return CreateEntity.Empty()
                     .AddId(_identifierService.Next())
-                    .With(x => x.isArmament = true)
+                    .AddParentAbility(parentAbilityId)
                     .AddViewPrefab(abilityLevel.ViewPrefab)
-                    .AddWorldPosition(position)
-                    .AddSpeed(setup.Speed)
-                    .AddEffectSetups(abilityLevel.EffectSetups)
-                    .AddStatusSetups(abilityLevel.StatusSetups)
-                    .AddRadius(setup.ContactRadius)
+                    .With(x => x.AddEffectSetups(abilityLevel.EffectSetups),
+                        when: !abilityLevel.EffectSetups.IsNullOrEmpty())
+                    .With(x => x.AddStatusSetups(abilityLevel.StatusSetups),
+                        when: !abilityLevel.StatusSetups.IsNullOrEmpty())
+                    .AddProducerId(producerId)
                     .AddTargetsBuffer(new List<int>(16))
-                    .AddProcessedTargets(new List<int>(16))
-                    .AddTargetLimit(setup.Pierce)
                     .AddLayerMask(CollisionLayer.Enemy.AsMask())
-                    .With(x=> x.isMovementAvialable = true)
-                    .With(x=> x.isReadyToCollectTargets = true)
-                    .With(x=> x.isCollectionTargetContinuously = true)
-                    .AddSelfDestructTimer(setup.Lifetime)
+                    .AddRadius(setup.Radius)
+                    .AddCollectTargetsInterval(setup.Interval)
+                    .AddCollectTargetsTimer(0)
+                    .AddWorldPosition(Vector3.zero)
+                    .With(x=>x.isFollowingProducer = true)
                 ;
+        }
+
+        public GameEntity CreateExplosion(int producerId, Vector3 position)
+        {
+            var config = _staticDataService.GetEnchantConfig(EnchantTypeId.ExplosiveArmaments);
+
+            return CreateEntity.Empty()
+                .AddId(_identifierService.Next())
+                .AddLayerMask(CollisionLayer.Enemy.AsMask())
+                .AddRadius(config.Radius)
+                .AddTargetsBuffer(new List<int>(16))
+                .With(x => x.AddEffectSetups(config.EffectSetups), when: !config.EffectSetups.IsNullOrEmpty())
+                .With(x => x.AddStatusSetups(config.StatusSetups), when: !config.StatusSetups.IsNullOrEmpty())
+                .AddViewPrefab(config.ViewPrefab)
+                .AddProducerId(producerId)
+                .AddWorldPosition(position)
+                .With(x => x.isReadyToCollectTargets = true)
+                .AddSelfDestructTimer(1)
+                ;
+        }
+
+        private GameEntity CreateProjectileEntity(Vector3 position, AbilityLevel abilityLevel, ProjectileSetup setup)
+        {
+            return CreateEntity.Empty()
+                .AddId(_identifierService.Next())
+                .With(x => x.isArmament = true)
+                .AddViewPrefab(abilityLevel.ViewPrefab)
+                .AddWorldPosition(position)
+                .AddSpeed(setup.Speed)
+                .With(x=>x.AddEffectSetups(abilityLevel.EffectSetups), when: !abilityLevel.EffectSetups.IsNullOrEmpty())
+                .With(x=> x.AddStatusSetups(abilityLevel.StatusSetups), when: !abilityLevel.StatusSetups.IsNullOrEmpty())
+                .With(x=> x.AddTargetLimit(setup.Pierce), when: setup.Pierce > 0)
+                .AddRadius(setup.ContactRadius)
+                .AddTargetsBuffer(new List<int>(16))
+                .AddProcessedTargets(new List<int>(16))
+                .AddLayerMask(CollisionLayer.Enemy.AsMask())
+                .With(x=> x.isMovementAvialable = true)
+                .With(x=> x.isReadyToCollectTargets = true)
+                .With(x=> x.isCollectionTargetContinuously = true)
+                .AddSelfDestructTimer(setup.Lifetime);
         }
     }
 }

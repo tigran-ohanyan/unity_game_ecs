@@ -8,6 +8,7 @@ namespace Code.Gameplay.Features.Armaments
         {
             Add(systemFactory.Create<MarkProcessedOnTargetLimitExceededSystem>());
             Add(systemFactory.Create<FinalizeProcessedArmamentsSystem>());
+            Add(systemFactory.Create<FollowProducerSystem>());
         }
     }
 }

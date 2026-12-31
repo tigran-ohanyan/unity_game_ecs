@@ -23,7 +23,7 @@ MonoBehaviour:
       Value: 1
     StatusSetups: []
     ProjectileSetup:
-      ProjectileCount: 1
+      ProjectileCount: 2
       Speed: 2
       Pierce: 0
       ContactRadius: 0.1
